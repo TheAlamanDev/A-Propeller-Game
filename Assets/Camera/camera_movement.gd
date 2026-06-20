@@ -4,13 +4,20 @@ var focus: bool = false
 
 @export var mouse_speed: float = 0.01
 
+var camera_distance: float = 10
+var zoom_delta: float = 0.5
+
 @onready var cam_collider: RayCast3D = $"../CameraCollider"
+@onready var parent_node: Node3D = $".."
 
 func move_camera(mouse_movement: Vector2) -> void :
-	get_parent_node_3d().rotate_y(- mouse_movement.x * mouse_speed)
-	get_parent_node_3d().rotate_object_local(Vector3(1, 0, 0), - mouse_movement.y * mouse_speed)
-	get_parent_node_3d().rotation.x = clampf(get_parent_node_3d().rotation.x, deg_to_rad(-85), deg_to_rad(85))
-	
+	parent_node.rotate_y(- mouse_movement.x * mouse_speed)
+	parent_node.rotate_object_local(Vector3(1, 0, 0), - mouse_movement.y * mouse_speed)
+	parent_node.rotation.x = clampf(parent_node.rotation.x, deg_to_rad(-85), deg_to_rad(85))
+
+func _ready() -> void:
+	cam_collider.target_position.z = camera_distance
+
 func _process(delta) -> void:
 	if cam_collider.is_colliding() :
 		global_transform.origin = cam_collider.get_collision_point()
@@ -28,3 +35,13 @@ func _input(event: InputEvent) -> void:
 	
 	if focus && event is InputEventMouseMotion :
 		move_camera(event.screen_relative)
+	
+	if event.is_action_pressed("zoom_in") :
+		camera_distance -= zoom_delta
+		camera_distance = clampf(camera_distance, 4, 15)
+		cam_collider.target_position.z = camera_distance
+	
+	if event.is_action_pressed("zoom_out") :
+		camera_distance += zoom_delta
+		camera_distance = clampf(camera_distance, 4, 15)
+		cam_collider.target_position.z = camera_distance
