@@ -30,6 +30,7 @@ size = Vector3(20, 1, 20)
 
 [node name="Propeller" parent="." unique_id=1498944470 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 4, 0)
+gravity_scale = 0.0
 
 [node name="CameraHolder" parent="." unique_id=960308400 node_paths=PackedStringArray("object_followed") instance=ExtResource("2_0xm2m")]
 object_followed = NodePath("../Propeller")

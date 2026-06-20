@@ -12,13 +12,16 @@ var propulsion_intensity = 0
 @export var propulsion_intensity_delta: float = 0.45
 @export var decay_percentage: float = 0.99908
 
+var air_puff: bool = false
+
+var air_puff_torque_intensity = 0
+@export var air_puff_torque_intensity_delta: float = 0.40
+@export var torque_decay_percentage: float = 0.99908
+
 @onready var camera_transform: Node3D = $"../CameraHolder/Camera3D"
 
 var to_camera: Vector3 = Vector3(0, 0, 0)
 var rotation_axis: Vector3 = Vector3(0, 0, 0)
-
-var rotation_speed: float = 1
-var air_puff: bool = false
 
 func air_resistance() -> Vector3 :
 	return - (air_resistance_value) * (linear_velocity.length_squared()) * linear_velocity.normalized()
@@ -44,16 +47,28 @@ func propulsion_force(delta: float) -> Vector3 :
 	
 	return propulsion_intensity * force_direction
 
-func rotate_propeller(axis: Vector3, rotation_speed: float, delta: float) -> void :
-	pass
-	#constant_torque = axis
-	#rotate(axis, rotation_speed * delta)
+func air_puff_torque(delta: float) -> Vector3 :
+	if abs(air_puff_torque_intensity) < 0.001:
+		air_puff_torque_intensity = 0
+	
+	if air_puff :
+		air_puff_torque_intensity += air_puff_torque_intensity_delta * delta
+	else :
+		air_puff_torque_intensity -= air_puff_torque_intensity_delta * delta
+	
+	air_puff_torque_intensity = clampf(air_puff_torque_intensity, 0, 0.6)
+	
+	to_camera = camera_transform.global_position - global_position
+	rotation_axis = cross_product(global_transform.basis.y, to_camera).normalized()
+	
+	print(angular_velocity)
+	
+	return air_puff_torque_intensity * rotation_axis
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	constant_force = propulsion_force(delta)
-	if air_puff :
-		rotate_propeller(rotation_axis, rotation_speed, delta)
+	constant_torque = air_puff_torque(delta)
 	
 	
 func _input(event: InputEvent) -> void:
@@ -74,8 +89,6 @@ func _input(event: InputEvent) -> void:
 		decrease = false
 	
 	if event.is_action_pressed("air_puff") :
-		to_camera = camera_transform.global_position - global_position
-		rotation_axis = cross_product(global_transform.basis.y, to_camera).normalized()
 		air_puff = true
 	
 	if event.is_action_released("air_puff") :
