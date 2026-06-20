@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://daeprrqtcnlb6"]
+
+[ext_resource type="Script" uid="uid://b4mg6464tj3ks" path="res://Assets/Camera/camera_follow.gd" id="1_yi2nb"]
+[ext_resource type="Script" uid="uid://b16nf26dny7bs" path="res://Assets/Camera/camera_movement.gd" id="2_j14s0"]
+
+[node name="CameraHolder" type="Node3D" unique_id=960308400]
+script = ExtResource("1_yi2nb")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1721295195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+far = 100.0
+script = ExtResource("2_j14s0")
+
+[node name="CameraCollider" type="RayCast3D" parent="." unique_id=10575859]
+target_position = Vector3(0, 0, 10)
