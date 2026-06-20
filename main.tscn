@@ -29,7 +29,6 @@ size = Vector3(20, 1, 20)
 
 [node name="Propeller" parent="." unique_id=1498944470 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
-gravity_scale = 0.0
 
 [node name="CameraHolder" type="Node3D" parent="." unique_id=1800989859]
 
