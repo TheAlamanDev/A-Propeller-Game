@@ -60,10 +60,10 @@ func propulsion_force(delta: float) -> Vector3 :
 		propulsion_intensity = 0
 	
 	if increase :
-		#angular_velocity == Vector3.ZERO
+		angular_velocity *= torque_decay_percentage
 		propulsion_intensity += propulsion_intensity_delta * delta
 	elif decrease :
-		#angular_velocity == Vector3.ZERO
+		angular_velocity *= torque_decay_percentage
 		propulsion_intensity -= propulsion_intensity_delta * delta
 	elif decay :
 		propulsion_intensity *= decay_percentage # Consider testing air resistance
@@ -105,6 +105,18 @@ func air_puff_torque(delta: float) -> Vector3 :
 
 	return air_puff_torque_intensity * rotation_axis
 
+func free_fall_alignment_torque() -> Vector3 :
+	var realignment_factor: float = 0.5
+	if decay :
+		realignment_factor = 0.75
+	if Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(2) && !air_puff:
+		if  Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(90):
+			return realignment_factor * cross_product(Vector3.UP, global_transform.basis.y).normalized()
+		else :
+			return realignment_factor * cross_product(Vector3.UP, - global_transform.basis.y).normalized()
+	else :
+		return Vector3.ZERO
+
 func clamp_velocity() :
 	if linear_velocity.length() > max_velocity :
 		linear_velocity = 0.9 * max_velocity * linear_velocity.normalized()
@@ -112,7 +124,7 @@ func clamp_velocity() :
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	constant_force = propulsion_force(delta)
-	constant_torque = air_puff_torque(delta)
+	constant_torque = air_puff_torque(delta) + free_fall_alignment_torque()
 	
 	clamp_velocity()
 	
