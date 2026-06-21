@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://de6x2wwnh5cvj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_l8h1x"]
+radius = 1.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_l8h1x"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_trf4y"]
+radius = 1.0
+
+[node name="Collectible" type="Area3D" unique_id=821999202]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
+collision_layer = 2
+collision_mask = 4
+
+[node name="InteractionSphere" type="CollisionShape3D" parent="." unique_id=1200934893]
+shape = SubResource("SphereShape3D_l8h1x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=82110679]
+mesh = SubResource("SphereMesh_l8h1x")
+
+[node name="PhysicsCollider" type="StaticBody3D" parent="." unique_id=1586273783]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsCollider" unique_id=132733338]
+shape = SubResource("SphereShape3D_trf4y")

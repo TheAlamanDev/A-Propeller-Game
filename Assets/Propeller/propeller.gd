@@ -17,10 +17,11 @@ var target_angle: float = 0
 
 # Torque section
 var air_puff: bool = false
+var angular_decay: bool = true
 
 var air_puff_torque_intensity = 0
 @export var air_puff_torque_intensity_delta: float = 0.4
-@export var torque_decay_percentage: float = 0.999
+@export var torque_decay_percentage: float = 0.995
 
 @onready var camera_transform: Node3D = $"../CameraHolder/Camera3D"
 
@@ -59,10 +60,10 @@ func propulsion_force(delta: float) -> Vector3 :
 		propulsion_intensity = 0
 	
 	if increase :
-		#angular_velocity *= 0.01
+		#angular_velocity == Vector3.ZERO
 		propulsion_intensity += propulsion_intensity_delta * delta
 	elif decrease :
-		#angular_velocity *= 0.01
+		#angular_velocity == Vector3.ZERO
 		propulsion_intensity -= propulsion_intensity_delta * delta
 	elif decay :
 		propulsion_intensity *= decay_percentage # Consider testing air resistance
@@ -75,7 +76,6 @@ func propulsion_force(delta: float) -> Vector3 :
 func air_puff_torque(delta: float) -> Vector3 :
 	if air_puff_torque_intensity < 0.0001:
 		air_puff_torque_intensity = 0
-		angular_velocity -= 0.01 * angular_velocity
 		#angular_velocity = Vector3.ZERO
 	
 	if air_puff :
@@ -89,23 +89,19 @@ func air_puff_torque(delta: float) -> Vector3 :
 			rotation_axis = cross_product(global_transform.basis.y, - to_camera).normalized()
 		else :
 			rotation_axis = cross_product(global_transform.basis.y, to_camera).normalized()
-		
-		target_angle = positive_angle_less_than_90(target_angle)
 	else :
-		air_puff_torque_intensity *= get_damp_factor()
+		air_puff_torque_intensity *= torque_decay_percentage
 		
-		if positive_angle_less_than_90(to_camera.angle_to(global_transform.basis.y)) < deg_to_rad(10) || angular_velocity.length() < 0.0001:
-			target_angle = 0
-		
-		#angular_velocity *= get_damp_factor()
-		print(get_damp_factor())
+		if angular_decay :
+			#print("ANGULAR DECAY")
+			angular_velocity *= torque_decay_percentage
 		#angular_velocity -= 0.01 * angular_velocity
 		#rotation_axis = Vector3.ZERO
 	
 	
 	
 	air_puff_torque_intensity = clampf(air_puff_torque_intensity, 0, 0.1)
-	print(str(angular_velocity) + " | " + str(constant_torque) + " | " + str(constant_force) + " | " + str(linear_velocity))
+	#print(str(angular_velocity) + " | " + str(constant_torque) + " | " + str(constant_force) + " | " + str(linear_velocity))
 
 	return air_puff_torque_intensity * rotation_axis
 
@@ -142,3 +138,11 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_released("air_puff") :
 		air_puff = false
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	angular_decay = false
+
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	angular_decay = true

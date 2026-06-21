@@ -53,6 +53,12 @@ air_puff={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="static_physics"
+3d_physics/layer_2="interactable"
+3d_physics/layer_3="propeller"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

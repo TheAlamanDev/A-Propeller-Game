@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cf5arkbehvrol" path="res://Assets/Propeller/propeller.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://daeprrqtcnlb6" path="res://Assets/Camera/camera.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://de6x2wwnh5cvj" path="res://Assets/Collectibles/collectible.tscn" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://dhfcv06ybiif4" path="res://Assets/Collectibles/collectibles.gd" id="3_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -33,3 +35,11 @@ transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 12, 0)
 
 [node name="CameraHolder" parent="." unique_id=960308400 node_paths=PackedStringArray("object_followed") instance=ExtResource("2_0xm2m")]
 object_followed = NodePath("../Propeller")
+
+[node name="Collectibles" type="Node3D" parent="." unique_id=1093724792]
+script = ExtResource("3_h2yge")
+
+[node name="Collectible" parent="Collectibles" unique_id=821999202 instance=ExtResource("3_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0.0031015873, 13.522292, 0)
+
+[connection signal="body_entered" from="Collectibles/Collectible" to="Collectibles" method="_on_area_3d_body_entered"]
