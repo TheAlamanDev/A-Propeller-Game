@@ -2,7 +2,8 @@ extends RigidBody3D
 
 @export var air_resistance_value: float = 0.05
 
-var force_direction: Vector3 = Vector3(0, 0, 0)
+# Propulsion section
+var force_direction: Vector3 = Vector3.ZERO
 
 var decay: bool = false
 var increase: bool = false
@@ -12,19 +13,23 @@ var propulsion_intensity = 0
 @export var propulsion_intensity_delta: float = 0.45
 @export var decay_percentage: float = 0.99908
 
+# Torque section
 var air_puff: bool = false
 
 var air_puff_torque_intensity = 0
-@export var air_puff_torque_intensity_delta: float = 0.40
-@export var torque_decay_percentage: float = 0.99908
+@export var air_puff_torque_intensity_delta: float = 0.4
+@export var torque_decay_percentage: float = 0.995
 
 @onready var camera_transform: Node3D = $"../CameraHolder/Camera3D"
 
-var to_camera: Vector3 = Vector3(0, 0, 0)
-var rotation_axis: Vector3 = Vector3(0, 0, 0)
+var to_camera: Vector3 = Vector3.ZERO
+var rotation_axis: Vector3 = Vector3.ZERO
 
 func air_resistance() -> Vector3 :
 	return - (air_resistance_value) * (linear_velocity.length_squared()) * linear_velocity.normalized()
+
+# Clamp section
+@export var max_velocity = 6
 
 func cross_product(vector_a: Vector3, vector_b: Vector3) -> Vector3 :
 	return Vector3(vector_a.y * vector_b.z - vector_a.z * vector_b.y,
@@ -36,8 +41,10 @@ func propulsion_force(delta: float) -> Vector3 :
 		propulsion_intensity = 0
 	
 	if increase :
+		#angular_velocity *= 0.01
 		propulsion_intensity += propulsion_intensity_delta * delta
 	elif decrease :
+		#angular_velocity *= 0.01
 		propulsion_intensity -= propulsion_intensity_delta * delta
 	elif decay :
 		propulsion_intensity *= decay_percentage # Consider testing air resistance
@@ -48,28 +55,39 @@ func propulsion_force(delta: float) -> Vector3 :
 	return propulsion_intensity * force_direction
 
 func air_puff_torque(delta: float) -> Vector3 :
-	if abs(air_puff_torque_intensity) < 0.001:
+	if air_puff_torque_intensity < 0.0001:
 		air_puff_torque_intensity = 0
+		#angular_velocity = Vector3.ZERO
 	
 	if air_puff :
 		air_puff_torque_intensity += air_puff_torque_intensity_delta * delta
+		
+		to_camera = camera_transform.global_position - global_position
+		
+		if to_camera.angle_to(global_transform.basis.y) > deg_to_rad(90) :
+			rotation_axis = cross_product(global_transform.basis.y, - to_camera).normalized()
+		else :
+			rotation_axis = cross_product(global_transform.basis.y, to_camera).normalized()
 	else :
-		air_puff_torque_intensity -= air_puff_torque_intensity_delta * delta
+		air_puff_torque_intensity *= torque_decay_percentage
+		angular_velocity -= 0.1 * angular_velocity
+		#rotation_axis = Vector3.ZERO
 	
-	air_puff_torque_intensity = clampf(air_puff_torque_intensity, 0, 0.6)
-	
-	to_camera = camera_transform.global_position - global_position
-	rotation_axis = cross_product(global_transform.basis.y, to_camera).normalized()
-	
-	print(angular_velocity)
-	
+	air_puff_torque_intensity = clampf(air_puff_torque_intensity, 0, 0.1)
+	print(str(angular_velocity) + " | " + str(constant_torque) + " | " + str(constant_force) + " | " + str(linear_velocity))
+
 	return air_puff_torque_intensity * rotation_axis
+
+func clamp_velocity() :
+	if linear_velocity.length() > max_velocity :
+		linear_velocity = 0.9 * max_velocity * linear_velocity.normalized()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	constant_force = propulsion_force(delta)
 	constant_torque = air_puff_torque(delta)
 	
+	clamp_velocity()
 	
 func _input(event: InputEvent) -> void:
 	# Propell forward
