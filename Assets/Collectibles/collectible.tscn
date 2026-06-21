@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://de6x2wwnh5cvj"]
 
+[ext_resource type="Script" uid="uid://cor8llgfldua3" path="res://Assets/Collectibles/collectible.gd" id="1_jindn"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_l8h1x"]
 radius = 1.25
 
@@ -11,9 +13,11 @@ height = 2.0
 radius = 1.0
 
 [node name="Collectible" type="Area3D" unique_id=821999202]
+editor_description = "Collectible"
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
 collision_layer = 2
 collision_mask = 4
+script = ExtResource("1_jindn")
 
 [node name="InteractionSphere" type="CollisionShape3D" parent="." unique_id=1200934893]
 shape = SubResource("SphereShape3D_l8h1x")

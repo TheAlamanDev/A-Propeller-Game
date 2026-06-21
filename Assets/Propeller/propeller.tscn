@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cf5arkbehvrol"]
 
 [ext_resource type="Script" uid="uid://c2jf5u7qtq34b" path="res://Assets/Propeller/propeller.gd" id="1_kt8fj"]
+[ext_resource type="Script" uid="uid://dhfcv06ybiif4" path="res://Assets/Collectibles/collectibles.gd" id="2_xycui"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_l8h1x"]
 top_radius = 3.0
@@ -30,9 +31,12 @@ shape = SubResource("CylinderShape3D_l8h1x")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=885613732]
 collision_layer = 0
+collision_mask = 3
+script = ExtResource("2_xycui")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=836914542]
 shape = SubResource("CylinderShape3D_trf4y")
 
+[connection signal="area_entered" from="Area3D" to="Area3D" method="_on_area_entered"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

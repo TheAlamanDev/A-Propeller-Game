@@ -127,7 +127,9 @@ func _process(delta: float) -> void:
 	constant_torque = air_puff_torque(delta) + free_fall_alignment_torque()
 	
 	clamp_velocity()
-	
+
+
+
 func _input(event: InputEvent) -> void:
 	# Propell forward
 	if event.is_action_pressed("propell_forward") :

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://csf3268gcakh5"]
+
+[ext_resource type="Script" uid="uid://b7fs565737xba" path="res://Assets/Collectibles/collectibles_tracker.gd" id="1_fwq0h"]
+
+[node name="Collectibles" type="Node3D" unique_id=1251766464]
+script = ExtResource("1_fwq0h")
