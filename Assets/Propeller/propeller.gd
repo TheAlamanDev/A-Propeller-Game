@@ -13,12 +13,14 @@ var propulsion_intensity = 0
 @export var propulsion_intensity_delta: float = 0.45
 @export var decay_percentage: float = 0.99908
 
+var target_angle: float = 0
+
 # Torque section
 var air_puff: bool = false
 
 var air_puff_torque_intensity = 0
 @export var air_puff_torque_intensity_delta: float = 0.4
-@export var torque_decay_percentage: float = 0.995
+@export var torque_decay_percentage: float = 0.999
 
 @onready var camera_transform: Node3D = $"../CameraHolder/Camera3D"
 
@@ -30,6 +32,22 @@ func air_resistance() -> Vector3 :
 
 # Clamp section
 @export var max_velocity = 6
+
+func positive_angle_less_than_90(angle) -> float :
+	# Angle must be positive, my code ensures that but be careful
+	if angle > deg_to_rad(90) :
+		return deg_to_rad(180) - angle
+	else :
+		return angle
+
+func get_damp_factor() -> float :
+	var angle = to_camera.angle_to(global_transform.basis.y)
+	angle = positive_angle_less_than_90(angle)
+	
+	if target_angle == 0 :
+		return 1
+	else :
+		return clampf(1 - (1 - (angle / target_angle)) ** (2 ** 4), 0, 1)
 
 func cross_product(vector_a: Vector3, vector_b: Vector3) -> Vector3 :
 	return Vector3(vector_a.y * vector_b.z - vector_a.z * vector_b.y,
@@ -57,6 +75,7 @@ func propulsion_force(delta: float) -> Vector3 :
 func air_puff_torque(delta: float) -> Vector3 :
 	if air_puff_torque_intensity < 0.0001:
 		air_puff_torque_intensity = 0
+		angular_velocity -= 0.01 * angular_velocity
 		#angular_velocity = Vector3.ZERO
 	
 	if air_puff :
@@ -64,14 +83,26 @@ func air_puff_torque(delta: float) -> Vector3 :
 		
 		to_camera = camera_transform.global_position - global_position
 		
-		if to_camera.angle_to(global_transform.basis.y) > deg_to_rad(90) :
+		target_angle = to_camera.angle_to(global_transform.basis.y)
+		
+		if  target_angle > deg_to_rad(90):
 			rotation_axis = cross_product(global_transform.basis.y, - to_camera).normalized()
 		else :
 			rotation_axis = cross_product(global_transform.basis.y, to_camera).normalized()
+		
+		target_angle = positive_angle_less_than_90(target_angle)
 	else :
-		air_puff_torque_intensity *= torque_decay_percentage
-		angular_velocity -= 0.1 * angular_velocity
+		air_puff_torque_intensity *= get_damp_factor()
+		
+		if positive_angle_less_than_90(to_camera.angle_to(global_transform.basis.y)) < deg_to_rad(10) || angular_velocity.length() < 0.0001:
+			target_angle = 0
+		
+		#angular_velocity *= get_damp_factor()
+		print(get_damp_factor())
+		#angular_velocity -= 0.01 * angular_velocity
 		#rotation_axis = Vector3.ZERO
+	
+	
 	
 	air_puff_torque_intensity = clampf(air_puff_torque_intensity, 0, 0.1)
 	print(str(angular_velocity) + " | " + str(constant_torque) + " | " + str(constant_force) + " | " + str(linear_velocity))
