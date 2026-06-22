@@ -1,16 +1,67 @@
-[gd_scene format=3 uid="uid://de6x2wwnh5cvj"]
+[gd_scene format=4 uid="uid://de6x2wwnh5cvj"]
 
 [ext_resource type="Script" uid="uid://cor8llgfldua3" path="res://Assets/Collectibles/collectible.gd" id="1_jindn"]
+[ext_resource type="Script" uid="uid://d1yfq001mw8d6" path="res://Assets/Collectibles/animation_controller.gd" id="2_fadtq"]
+[ext_resource type="Material" uid="uid://djfvjcy4n52n5" path="res://Assets/Materials/star_material.tres" id="2_ik4jr"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_l8h1x"]
-radius = 1.25
+radius = 1.563
 
-[sub_resource type="SphereMesh" id="SphereMesh_l8h1x"]
-radius = 1.0
-height = 2.0
+[sub_resource type="SphereMesh" id="SphereMesh_ik4jr"]
+radius = 1.25
+height = 2.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_trf4y"]
-radius = 1.0
+radius = 1.25
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_s5o8u"]
+_surfaces = [{
+"aabb": AABB(-1.1888207, -0.25, -1.25, 2.3776414, 0.5, 2.2612712),
+"format": 34359742465,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAABAAAAAwABAAQAAgAFAAAAAwAFAAIAAAAFAAYABgAFAAMAAwAHAAYABgAHAAAABAAIAAMAAAAIAAQACQAHAAMAAAAHAAkAAwAIAAoACgAIAAAACgALAAMAAwALAAkAAAALAAoACQALAAAA"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAAAAAgD4AAACApCQkvwAAAABWVVU+RyuYvwAAAABYxcW+AAAAAAAAgL4AAACAXhc8vwAAAABWcYE/X+TKvgAAAADkoAu/AAAAAAAAAAAAAKC/X+TKPgAAAADkoAu/AAAAAAAAAAAelyw/RyuYPwAAAABYxcW+Xhc8PwAAAABWcYE/pCQkPwAAAABWVVU+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ik4jr"]
+resource_name = "basic_star_Cylinder_001"
+_surfaces = [{
+"aabb": AABB(-1.1888207, -0.25, -1.25, 2.3776414, 0.5, 2.2612712),
+"attribute_data": PackedByteArray("z8xMPgAAAADPzEw+AAAAAM/MTD4AAAAAzcxMPwAAAD/NzEw/AAAAP83MTD8AAAA/mpkZPwAAAACamRk/AAAAAJqZGT8AAAAAz8xMPgAAAADPzEw+AAAAAM/MTD4AAAAAzcxMPwAAAADNzEw/AAAAAM3MTD8AAAAAmpkZPwAAAACamRk/AAAAAJqZGT8AAAAAzszMPgAAAD/OzMw+AAAAP8/MTD4AAAA/zcxMPwAAAD/NzEw/AAAAP83MTD8AAAA/zszMPgAAAD/OzMw+AAAAP87MzD4AAAA/zszMPgAAAD/OzMw+AAAAP87MzD4AAAA/z8xMPgAAAADPzEw+AAAAAM7MzD4AAAAAzcxMPwAAAADNzEw/AAAAAM3MTD8AAAAAAAAAMwAAAAAAAAAzAAAAAAAAADMAAAAAAAAAMwAAAAAAAAAzAAAAAAAAADMAAAAAzszMPgAAAADOzMw+AAAAAM/MTD4AAAAAAACAPwAAAD8AAIA/AAAAPwAAgD8AAAA/AACAPwAAAD8AAIA/AAAAPwAAgD8AAAA/mpkZPwAAAD+amRk/AAAAP5qZGT8AAAA/mpkZPwAAAD+amRk/AAAAP5qZGT8AAAA/z8xMPgAAAD/PzEw+AAAAP87MzD4AAAA/"),
+"format": 34359742487,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAGAAZABoAGwAcAB0AHgAfACAAIQAiACMAJAAlACYAJwAoACkAKgArACwALQAuAC8AMAAxADIAMwA0ADUANgA3ADgAOQA6ADsA"),
+"material": ExtResource("2_ik4jr"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 60,
+"vertex_data": PackedByteArray("AAAAAAAAgD4AAACApCQkvwAAAABWVVU+RyuYvwAAAABYxcW+AAAAAAAAgL4AAACApCQkPwAAAABWVVU+RyuYPwAAAABYxcW+AAAAAAAAgD4AAACApCQkPwAAAABWVVU+Xhc8PwAAAABWcYE/RyuYvwAAAABYxcW+X+TKvgAAAADkoAu/AAAAAAAAgD4AAACAAAAAAAAAgD4AAACAX+TKPgAAAADkoAu/RyuYPwAAAABYxcW+Xhc8PwAAAABWcYE/AAAAAAAAAAAelyw/AAAAAAAAgD4AAACAAAAAAAAAgL4AAACAX+TKvgAAAADkoAu/RyuYvwAAAABYxcW+RyuYPwAAAABYxcW+X+TKPgAAAADkoAu/AAAAAAAAgL4AAACAXhc8vwAAAABWcYE/AAAAAAAAAAAelyw/AAAAAAAAgL4AAACAAAAAAAAAgL4AAACApCQkvwAAAABWVVU+Xhc8vwAAAABWcYE/AAAAAAAAgD4AAACAAAAAAAAAAAAelyw/Xhc8vwAAAABWcYE/RyuYPwAAAABYxcW+pCQkPwAAAABWVVU+AAAAAAAAgD4AAACAAAAAAAAAAAAAAKC/X+TKPgAAAADkoAu/AAAAAAAAgD4AAACAAAAAAAAAgD4AAACAX+TKvgAAAADkoAu/AAAAAAAAAAAAAKC/Xhc8vwAAAABWcYE/pCQkvwAAAABWVVU+AAAAAAAAgD4AAACAAAAAAAAAAAAAAKC/X+TKvgAAAADkoAu/AAAAAAAAgL4AAACAAAAAAAAAgL4AAACAX+TKPgAAAADkoAu/AAAAAAAAAAAAAKC/Xhc8PwAAAABWcYE/pCQkPwAAAABWVVU+AAAAAAAAgL4AAACAAAAAAAAAgL4AAACAAAAAAAAAAAAelyw/Xhc8PwAAAABWcYE/RyuYvwAAAABYxcW+pCQkvwAAAABWVVU+AAAAAAAAgL4AAACAoWcw0f///z+hZzDR////P6FnMNH///8/XZjOLv///z9dmM4u////P12Yzi7///8/3qdI3P///7/ep0jc////v96nSNz///+/dlYM+f///792Vgz5////v3ZWDPn///+/iKkM+f///7+IqQz5////v4ipDPn///+/3nEQ0////z/ecRDT////P95xENP///8/dlbyBv///792VvIG////v3ZW8gb///+/iKnyBv///7+IqfIG////v4ip8gb///+/II7uLP///z8gju4s////PyCO7iz///8/IFi2I////78gWLYj////vyBYtiP///+/II4Q0////z8gjhDT////PyCOENP///8/XZgw0f///z9dmDDR////P12YMNH///8/t6274v///7+3rbvi////v7etu+L///+/R1K74v///79HUrvi////v0dSu+L///+/IFhI3P///78gWEjc////vyBYSNz///+/R1JDHf///79HUkMd////v0dSQx3///+/t61DHf///7+3rUMd////v7etQx3///+/3qe2I////7/ep7Yj////v96ntiP///+/3nHuLP///z/ece4s////P95x7iz///8/oWfOLv///z+hZ84u////P6Fnzi7///8/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_s5o8u")
+
+[sub_resource type="Animation" id="Animation_rvhy1"]
+resource_name = "CylinderAction"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cylinder")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.7071069, 0, 0, 0.70710665, 0.2, 1, 0.7015619, 0.08837909, -0.08837909, 0.701562, 0.4, 1, 0.68501425, 0.17537212, -0.17537212, 0.68501437, 0.6, 1, 0.6577235, 0.25961474, -0.25961477, 0.6577235, 0.8, 1, 0.6201174, 0.33978575, -0.33978575, 0.6201174, 1.0333333, 1, 0.56400186, 0.42649963, -0.4264997, 0.5640018, 1.2666667, 1, 0.49585244, 0.50411344, -0.50411355, 0.49585235, 1.5, 1, 0.41712326, 0.5709713, -0.5709713, 0.4171232, 1.7333333, 1, 0.32949406, 0.6256466, -0.62564665, 0.32949403, 2, 1, 0.22085418, 0.6717317, -0.6717317, 0.2208542, 2.2666667, 1, 0.10606292, 0.69910705, -0.69910705, 0.10606292, 2.5333333, 1, -0.011682582, 0.7070103, -0.7070103, -0.011682582, 2.5666666, 1, 0.026445389, -0.7066121, 0.7066121, 0.02644539, 2.8333333, 1, 0.14359371, -0.69237334, 0.6923734, 0.14359368, 3.1, 1, 0.2567424, -0.65885, 0.65885013, 0.25674236, 3.3333333, 1, 0.34998474, -0.6144189, 0.6144191, 0.34998474, 3.5666666, 1, 0.43575963, -0.55687845, 0.55687845, 0.43575957, 3.8, 1, 0.5122369, -0.48745602, 0.48745605, 0.5122369, 4.0333333, 1, 0.577785, -0.4076329, 0.40763292, 0.57778496, 4.233333, 1, 0.6242029, -0.33222097, 0.33222097, 0.6242029, 4.4333334, 1, 0.6608315, -0.25159842, 0.25159842, 0.6608315, 4.633333, 1, 0.68709606, -0.16703038, 0.16703041, 0.68709594, 4.8333335, 1, 0.7025846, -0.079842396, 0.0798424, 0.7025847, 5, 1, 0.7070799, -0.006170665, 0.006170665, 0.7070798)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0mjuu"]
+_data = {
+&"CylinderAction": SubResource("Animation_rvhy1")
+}
 
 [node name="Collectible" type="Area3D" unique_id=821999202]
 editor_description = "Collectible"
@@ -23,10 +74,23 @@ script = ExtResource("1_jindn")
 shape = SubResource("SphereShape3D_l8h1x")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=82110679]
-mesh = SubResource("SphereMesh_l8h1x")
+visible = false
+mesh = SubResource("SphereMesh_ik4jr")
 
 [node name="PhysicsCollider" type="StaticBody3D" parent="." unique_id=1586273783]
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsCollider" unique_id=132733338]
 shape = SubResource("SphereShape3D_trf4y")
+
+[node name="basic_star" type="Node3D" parent="." unique_id=539373231]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+script = ExtResource("2_fadtq")
+
+[node name="Cylinder" type="MeshInstance3D" parent="basic_star" unique_id=1778353139]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("ArrayMesh_ik4jr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="basic_star" unique_id=1688878072]
+libraries/ = SubResource("AnimationLibrary_0mjuu")
+autoplay = &"CylinderAction"

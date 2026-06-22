@@ -2,6 +2,9 @@ extends RigidBody3D
 
 @export var air_resistance_value: float = 0.05
 
+# Animation section
+@onready var animation_player: AnimationPlayer = $MeshInstance3D/AnimationPlayer
+
 # Propulsion section
 var force_direction: Vector3 = Vector3.ZERO
 
@@ -119,6 +122,9 @@ func free_fall_alignment_torque() -> Vector3 :
 	else :
 		return Vector3.ZERO
 
+func animation() -> void :
+	animation_player.speed_scale = propulsion_intensity / 0.6
+
 func clamp_velocity() :
 	if linear_velocity.length() > max_velocity :
 		linear_velocity = 0.9 * max(max_velocity, current_wind_speed) * linear_velocity.normalized()
@@ -127,6 +133,8 @@ func clamp_velocity() :
 func _process(delta: float) -> void:
 	constant_force = propulsion_force(delta)
 	constant_torque = air_puff_torque(delta) + free_fall_alignment_torque()
+	
+	animation()
 	
 	clamp_velocity()
 

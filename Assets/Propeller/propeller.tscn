@@ -10,6 +10,54 @@ height = 0.5
 radial_segments = 16
 rings = 2
 
+[sub_resource type="Animation" id="Animation_dw03g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xycui"]
+resource_name = "spin"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.265732, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dw03g"]
+_data = {
+&"RESET": SubResource("Animation_dw03g"),
+&"spin": SubResource("Animation_xycui")
+}
+
+[sub_resource type="GDScript" id="GDScript_xycui"]
+script/source = "extends AnimationPlayer
+
+@onready var propeller: RigidBody3D = $\"../..\"
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	propeller.get_script()
+"
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_l8h1x"]
 height = 0.5
 radius = 3.0
@@ -25,6 +73,11 @@ script = ExtResource("1_kt8fj")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=376580736]
 mesh = SubResource("CylinderMesh_l8h1x")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MeshInstance3D" unique_id=787050226]
+libraries/ = SubResource("AnimationLibrary_dw03g")
+autoplay = &"spin"
+script = SubResource("GDScript_xycui")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=180793847]
 shape = SubResource("CylinderShape3D_l8h1x")
