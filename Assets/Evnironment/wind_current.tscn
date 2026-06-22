@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://273acaibtree"]
 
 [ext_resource type="Script" uid="uid://di14p8pvdjs5j" path="res://Assets/Evnironment/wind_current.gd" id="1_ksk6g"]
+[ext_resource type="Material" uid="uid://df318p17skccj" path="res://Assets/Materials/normal_wind_material.tres" id="2_faxrg"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_l8h1x"]
 height = 10.0
@@ -17,6 +18,14 @@ bottom_radius = 4.0
 height = 10.0
 radial_segments = 6
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_jchpb"]
+material = ExtResource("2_faxrg")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.25
+radial_segments = 8
+rings = 2
+
 [node name="WindCurrent" type="Area3D" unique_id=1267784564]
 collision_layer = 2
 collision_mask = 4
@@ -28,7 +37,32 @@ shape = SubResource("CylinderShape3D_l8h1x")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1839945011]
+visible = false
 mesh = SubResource("CylinderMesh_lquwl")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=931694325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
+amount = 16
+lifetime = 1.25
+randomness = 0.74
+fixed_fps = 24
+visibility_aabb = AABB(-2.828, -1, -2.828, 5.657, 10, 5.657)
+local_coords = true
+draw_order = 1
+mesh = SubResource("CylinderMesh_jchpb")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 90, 1)
+emission_ring_height = 4.0
+emission_ring_radius = 4.5
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 6.0
+scale_amount_min = 0.75
+scale_amount_max = 2.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
