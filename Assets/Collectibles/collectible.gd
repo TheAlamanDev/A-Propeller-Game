@@ -7,9 +7,6 @@ extends Area3D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("collectibles")
-	if type != null :
-		if type == "level_star" :
-			pass
 
 func collected() -> void :
 	if get_parent() != null :

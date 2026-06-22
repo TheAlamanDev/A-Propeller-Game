@@ -8,7 +8,6 @@ func _ready() -> void:
 	add_to_group("currents")
 	gravity = wind_strength
 	gravity_direction = global_transform.basis.y
-	print(gravity)
 
 func get_wind_speed() -> float :
 	return wind_speed

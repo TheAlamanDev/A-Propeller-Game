@@ -3,7 +3,7 @@ extends RigidBody3D
 @export var air_resistance_value: float = 0.05
 
 # Animation section
-@onready var animation_player: AnimationPlayer = $MeshInstance3D/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $PropellerShape/AnimationPlayer
 var decrease_animation_speed: bool = false
 
 # Propulsion section
@@ -112,10 +112,10 @@ func air_puff_torque(delta: float) -> Vector3 :
 	return air_puff_torque_intensity * rotation_axis
 
 func free_fall_alignment_torque() -> Vector3 :
-	var realignment_factor: float = 0.5
+	var realignment_factor: float = 0.1
 	if decay :
-		realignment_factor = 0.75
-	if Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(2) && !air_puff:
+		realignment_factor = 1
+	if Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(0.5) && !air_puff:
 		if  Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(90):
 			return realignment_factor * cross_product(Vector3.UP, global_transform.basis.y).normalized()
 		else :
