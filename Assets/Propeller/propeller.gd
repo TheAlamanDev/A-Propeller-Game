@@ -4,6 +4,7 @@ extends RigidBody3D
 
 # Animation section
 @onready var animation_player: AnimationPlayer = $MeshInstance3D/AnimationPlayer
+var decrease_animation_speed: bool = false
 
 # Propulsion section
 var force_direction: Vector3 = Vector3.ZERO
@@ -123,8 +124,13 @@ func free_fall_alignment_torque() -> Vector3 :
 		return Vector3.ZERO
 
 func animation() -> void :
-	animation_player.speed_scale = propulsion_intensity / 0.6
-
+	if !decrease_animation_speed || !decay:
+		animation_player.speed_scale = propulsion_intensity / 0.6
+	else :
+		if abs(animation_player.speed_scale) < 0.01 :
+			animation_player.speed_scale = 0
+		else :
+			animation_player.speed_scale *= 0.99
 func clamp_velocity() :
 	if linear_velocity.length() > max_velocity :
 		linear_velocity = 0.9 * max(max_velocity, current_wind_speed) * linear_velocity.normalized()
@@ -164,10 +170,12 @@ func _input(event: InputEvent) -> void:
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	angular_decay = false
+	decrease_animation_speed = true
 
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	angular_decay = true
+	decrease_animation_speed = false
 
 # I could make it so that the normal free fall alignment matches the direction of gravity rather than always up
 func _on_area_3d_area_entered(area: Area3D) -> void:
