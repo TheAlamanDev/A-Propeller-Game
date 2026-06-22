@@ -1,14 +1,8 @@
 [gd_scene format=3 uid="uid://cf5arkbehvrol"]
 
 [ext_resource type="Script" uid="uid://c2jf5u7qtq34b" path="res://Assets/Propeller/propeller.gd" id="1_kt8fj"]
+[ext_resource type="PackedScene" uid="uid://d2wu0r3miqywp" path="res://Assets/Propeller/propeller_hat_propeller.glb" id="2_dw03g"]
 [ext_resource type="Script" uid="uid://dhfcv06ybiif4" path="res://Assets/Collectibles/collectibles.gd" id="2_xycui"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_l8h1x"]
-top_radius = 3.0
-bottom_radius = 3.0
-height = 0.5
-radial_segments = 16
-rings = 2
 
 [sub_resource type="Animation" id="Animation_dw03g"]
 length = 0.001
@@ -72,12 +66,13 @@ mass = 0.05
 script = ExtResource("1_kt8fj")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=376580736]
-mesh = SubResource("CylinderMesh_l8h1x")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MeshInstance3D" unique_id=787050226]
 libraries/ = SubResource("AnimationLibrary_dw03g")
 autoplay = &"spin"
 script = SubResource("GDScript_xycui")
+
+[node name="propeller_hat_propeller" parent="MeshInstance3D" unique_id=1787737713 instance=ExtResource("2_dw03g")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=180793847]
 shape = SubResource("CylinderShape3D_l8h1x")
