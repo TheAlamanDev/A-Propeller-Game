@@ -12,4 +12,6 @@ func _ready() -> void:
 func collected() -> void :
 	if get_parent() != null :
 		get_parent().number_of_collectibles -= 1
+		if get_parent().number_of_collectibles == 0 :
+			get_parent().call("completed")
 	queue_free()

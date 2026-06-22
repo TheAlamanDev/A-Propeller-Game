@@ -28,6 +28,8 @@ var air_puff_torque_intensity = 0
 var to_camera: Vector3 = Vector3.ZERO
 var rotation_axis: Vector3 = Vector3.ZERO
 
+var current_wind_speed: float = 0
+
 func air_resistance() -> Vector3 :
 	return - (air_resistance_value) * (linear_velocity.length_squared()) * linear_velocity.normalized()
 
@@ -119,7 +121,7 @@ func free_fall_alignment_torque() -> Vector3 :
 
 func clamp_velocity() :
 	if linear_velocity.length() > max_velocity :
-		linear_velocity = 0.9 * max_velocity * linear_velocity.normalized()
+		linear_velocity = 0.9 * max(max_velocity, current_wind_speed) * linear_velocity.normalized()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -127,8 +129,6 @@ func _process(delta: float) -> void:
 	constant_torque = air_puff_torque(delta) + free_fall_alignment_torque()
 	
 	clamp_velocity()
-
-
 
 func _input(event: InputEvent) -> void:
 	# Propell forward
@@ -160,3 +160,13 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	angular_decay = true
+
+# I could make it so that the normal free fall alignment matches the direction of gravity rather than always up
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	if area.is_in_group("currents") :
+		current_wind_speed = area.call("get_wind_speed")
+
+
+func _on_area_3d_area_exited(area: Area3D) -> void:
+	if area.is_in_group("currents") :
+		current_wind_speed = 0
