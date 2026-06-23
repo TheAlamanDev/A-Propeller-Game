@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://vlgautebqvsu"]
+
+[ext_resource type="Script" uid="uid://cf6htav42mb1t" path="res://level_progress_tracker.gd" id="1_rjcwx"]
+
+[node name="LevelTest" type="Node3D" unique_id=684930210]
+script = ExtResource("1_rjcwx")
