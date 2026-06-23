@@ -9,7 +9,7 @@ var decrease_animation_speed: bool = false
 # Propulsion section
 var force_direction: Vector3 = Vector3.ZERO
 
-var decay: bool = false
+var decay: bool = true
 var increase: bool = false
 var decrease: bool = false
 
@@ -66,10 +66,12 @@ func propulsion_force(delta: float) -> Vector3 :
 		propulsion_intensity = 0
 	
 	if increase :
-		angular_velocity *= torque_decay_percentage
+		if !air_puff :
+			angular_velocity *= torque_decay_percentage
 		propulsion_intensity += propulsion_intensity_delta * delta
 	elif decrease :
-		angular_velocity *= torque_decay_percentage
+		if !air_puff :
+			angular_velocity *= torque_decay_percentage
 		propulsion_intensity -= propulsion_intensity_delta * delta
 	elif decay :
 		propulsion_intensity *= decay_percentage # Consider testing air resistance
@@ -85,16 +87,23 @@ func air_puff_torque(delta: float) -> Vector3 :
 		#angular_velocity = Vector3.ZERO
 	
 	if air_puff :
-		air_puff_torque_intensity += air_puff_torque_intensity_delta * delta
-		
 		to_camera = camera_transform.global_position - global_position
 		
 		target_angle = to_camera.angle_to(global_transform.basis.y)
 		
-		if  target_angle > deg_to_rad(90):
-			rotation_axis = cross_product(global_transform.basis.y, - to_camera).normalized()
+		if min(target_angle, deg_to_rad(180) - target_angle) < deg_to_rad(20) :
+			#air_puff_torque_intensity *= torque_decay_percentage
+
+			angular_velocity *= torque_decay_percentage
 		else :
-			rotation_axis = cross_product(global_transform.basis.y, to_camera).normalized()
+			
+			air_puff_torque_intensity += air_puff_torque_intensity_delta * delta
+			
+			if  target_angle > deg_to_rad(90):
+				target_angle = deg_to_rad(180) - target_angle
+				rotation_axis = cross_product(global_transform.basis.y, - to_camera).normalized()
+			else :
+				rotation_axis = cross_product(global_transform.basis.y, to_camera).normalized()
 	else :
 		air_puff_torque_intensity *= torque_decay_percentage
 		
@@ -112,15 +121,16 @@ func air_puff_torque(delta: float) -> Vector3 :
 	return air_puff_torque_intensity * rotation_axis
 
 func free_fall_alignment_torque() -> Vector3 :
-	var realignment_factor: float = 0.1
+	var realignment_factor: float = 0.25
 	if decay :
 		realignment_factor = 1
-	if Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(0.5) && !air_puff:
+	if min(Vector3.UP.angle_to(global_transform.basis.y), Vector3.UP.angle_to(-global_transform.basis.y)) > deg_to_rad(0.5) && !air_puff:
 		if  Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(90):
 			return realignment_factor * cross_product(Vector3.UP, global_transform.basis.y).normalized()
 		else :
 			return realignment_factor * cross_product(Vector3.UP, - global_transform.basis.y).normalized()
 	else :
+		#print("ZERO")
 		return Vector3.ZERO
 
 func animation() -> void :
@@ -139,6 +149,8 @@ func clamp_velocity() :
 func _process(delta: float) -> void:
 	constant_force = propulsion_force(delta)
 	constant_torque = air_puff_torque(delta) + free_fall_alignment_torque()
+	
+	#print(constant_torque)
 	
 	animation()
 	
