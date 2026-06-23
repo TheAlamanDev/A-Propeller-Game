@@ -12,8 +12,9 @@ var zoom_delta: float = 0.5
 
 func move_camera(mouse_movement: Vector2) -> void :
 	parent_node.rotate_y(- mouse_movement.x * mouse_speed)
-	parent_node.rotate_object_local(Vector3(1, 0, 0), - mouse_movement.y * mouse_speed)
-	parent_node.transform.basis.x.y = 0
+	#parent_node.transform.basis.x.y = 0
+	if abs(parent_node.rotation.x - mouse_movement.y * mouse_speed) < deg_to_rad(85) :
+		parent_node.rotate_object_local(Vector3(1, 0, 0), - mouse_movement.y * mouse_speed)
 	parent_node.rotation.x = clampf(parent_node.rotation.x, deg_to_rad(-85), deg_to_rad(85))
 
 func _ready() -> void:
