@@ -1,7 +1,5 @@
 extends RigidBody3D
 
-@export var air_resistance_value: float = 0.05
-
 # Animation section
 @onready var animation_player: AnimationPlayer = $PropellerShape/AnimationPlayer
 var decrease_animation_speed: bool = false
@@ -33,9 +31,6 @@ var to_camera: Vector3 = Vector3.ZERO
 var rotation_axis: Vector3 = Vector3.ZERO
 
 var current_wind_speed: float = 0
-
-func air_resistance() -> Vector3 :
-	return - (air_resistance_value) * (linear_velocity.length_squared()) * linear_velocity.normalized()
 
 # Clamp section
 @export var max_velocity = 6
