@@ -10,7 +10,7 @@ var camera_holder: Node3D
 func _ready() -> void:
 	if is_instance_valid($"../../../../../CameraHolder/Camera3D") :
 		camera_holder = $"../../../../../CameraHolder/Camera3D"
-		camera_holder.call("set_mouse_sensitivity", mouse_sensitivity)
+		camera_holder.call("set_mouse_sensitivity", mouse_sensitivity / 50.0)
 	else :
 		# I am the only person using this code so this would not really be a problem
 		get_tree().quit()
@@ -18,5 +18,5 @@ func _ready() -> void:
 
 func _on_value_changed(value: float) -> void:
 	mouse_sensitivity = value
-	camera_holder.call("set_mouse_sensitivity", mouse_sensitivity)
+	camera_holder.call("set_mouse_sensitivity", mouse_sensitivity / 50.0)
 	value_display.text = str(value)
