@@ -1,5 +1,8 @@
 extends RigidBody3D
 
+# Propeller control
+@export var control_enabled: bool = false
+
 # Animation section
 @onready var animation_player: AnimationPlayer = $PropellerShape/AnimationPlayer
 var decrease_animation_speed: bool = false
@@ -33,7 +36,14 @@ var rotation_axis: Vector3 = Vector3.ZERO
 var current_wind_speed: float = 0
 
 # Clamp section
-@export var max_velocity = 6
+@export var max_velocity: int = 10
+
+
+func control_enable() -> void:
+	control_enabled = true
+
+func control_disable() -> void:
+	control_enabled = false
 
 func positive_angle_less_than_90(angle) -> float :
 	# Angle must be positive, my code ensures that but be careful
@@ -136,15 +146,19 @@ func animation() -> void :
 			animation_player.speed_scale = 0
 		else :
 			animation_player.speed_scale *= 0.99
+
 func clamp_velocity() :
 	if linear_velocity.length() > max_velocity :
-		linear_velocity = 0.9 * max(max_velocity, current_wind_speed) * linear_velocity.normalized()
+		linear_velocity = 0.99 * max(max_velocity, current_wind_speed) * linear_velocity.normalized()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	constant_force = propulsion_force(delta)
-	constant_torque = air_puff_torque(delta) + free_fall_alignment_torque()
-	
+	if control_enabled :
+		constant_force = propulsion_force(delta)
+		constant_torque = air_puff_torque(delta) + free_fall_alignment_torque()
+	else :
+		constant_force = Vector3.ZERO
+		constant_torque = Vector3.ZERO
 	#print(constant_torque)
 	
 	animation()
@@ -152,6 +166,7 @@ func _process(delta: float) -> void:
 	clamp_velocity()
 
 func _input(event: InputEvent) -> void:
+	
 	# Propell forward
 	if event.is_action_pressed("propell_forward") :
 		decay = false

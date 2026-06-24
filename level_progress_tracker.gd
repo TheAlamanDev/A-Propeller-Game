@@ -9,7 +9,22 @@ var air_puffed: float
 
 var time_outs: int = 0
 
+@onready var propeller: = get_node("Propeller")
+
+@onready var collectibles: Node3D = $Collectibles
 @onready var level_start_timer: Timer = $LevelStartTimer
+
+signal level_started
+signal level_ended
+
+func _ready() -> void:
+	level_started.connect(propeller.control_enable)
+	level_ended.connect(propeller.control_disable)
+
+func level_end_process() -> void:
+	print("Level Finished")
+	print("Collectibles: " + str(collectibles_collected) + "/" + str(collectibles.number_of_collectibles))
+	level_ended.emit()
 
 func _on_level_start_timer_timeout() -> void:
 	if time_outs >= 2 :
@@ -18,6 +33,7 @@ func _on_level_start_timer_timeout() -> void:
 	if  time_outs == 3 :
 		print(" Start! ")
 		time_started = Time.get_ticks_msec()
+		level_started.emit()
 	else :
 		print(3 - time_outs)
 	

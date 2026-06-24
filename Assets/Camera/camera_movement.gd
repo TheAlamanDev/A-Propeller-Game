@@ -3,6 +3,7 @@ extends Camera3D
 var focus: bool = false
 
 @export var mouse_speed: float = 0.01
+@export var max_camera_distance: float = 30
 
 var camera_distance: float = 10
 var zoom_delta: float = 0.5
@@ -40,10 +41,14 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("zoom_in") :
 		camera_distance -= zoom_delta
-		camera_distance = clampf(camera_distance, 4, 15)
+		camera_distance = clampf(camera_distance, 4, max_camera_distance)
 		cam_collider.target_position.z = camera_distance
 	
 	if event.is_action_pressed("zoom_out") :
 		camera_distance += zoom_delta
-		camera_distance = clampf(camera_distance, 4, 15)
+		camera_distance = clampf(camera_distance, 4, max_camera_distance)
 		cam_collider.target_position.z = camera_distance
+	
+	if event.is_action_pressed("pause_play") :
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		focus = false
