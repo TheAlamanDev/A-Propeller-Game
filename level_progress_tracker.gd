@@ -18,6 +18,7 @@ signal level_started
 signal level_ended
 
 func _ready() -> void:
+	add_to_group("levels")
 	level_started.connect(propeller.control_enable)
 	level_ended.connect(propeller.control_disable)
 

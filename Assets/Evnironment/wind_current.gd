@@ -5,7 +5,6 @@ extends Area3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	add_to_group("currents")
 	gravity = wind_strength
 	gravity_direction = global_transform.basis.y
 
