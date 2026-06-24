@@ -77,6 +77,7 @@ mesh = SubResource("CylinderMesh_4c57u")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PropellerShape" unique_id=787050226]
 libraries/ = SubResource("AnimationLibrary_dw03g")
 autoplay = &"spin"
+speed_scale = 0.0
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="area_entered" from="Area3D" to="Area3D" method="_on_area_entered"]

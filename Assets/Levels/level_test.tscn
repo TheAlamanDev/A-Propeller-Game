@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://de6x2wwnh5cvj" path="res://Assets/Collectibles/collectible.tscn" id="6_c566m"]
 [ext_resource type="Script" uid="uid://di14p8pvdjs5j" path="res://Assets/Evnironment/wind_current.gd" id="7_k4tby"]
 [ext_resource type="Material" uid="uid://cdmkcxuwnwimw" path="res://Assets/Materials/cool_wind_material.tres" id="8_k4tby"]
+[ext_resource type="Material" uid="uid://df318p17skccj" path="res://Assets/Materials/normal_wind_material.tres" id="8_n1jme"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cyvi1"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,8 +37,8 @@ bottom_radius = 4.0
 height = 10.0
 radial_segments = 6
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_jchpb"]
-material = ExtResource("8_k4tby")
+[sub_resource type="CylinderMesh" id="CylinderMesh_a4elw"]
+material = ExtResource("8_n1jme")
 top_radius = 0.03
 bottom_radius = 0.03
 height = 1.25
@@ -46,6 +47,14 @@ rings = 2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_00wn2"]
 size = Vector3(31.934082, 38.789063, 100)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jchpb"]
+material = ExtResource("8_k4tby")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.25
+radial_segments = 8
+rings = 2
 
 [node name="LevelTest" type="Node3D" unique_id=684930210]
 script = ExtResource("1_rjcwx")
@@ -373,7 +382,7 @@ fixed_fps = 24
 visibility_aabb = AABB(-2.828, -1, -2.828, 5.657, 10, 5.657)
 local_coords = true
 draw_order = 1
-mesh = SubResource("CylinderMesh_jchpb")
+mesh = SubResource("CylinderMesh_a4elw")
 emission_shape = 3
 emission_box_extents = Vector3(3, 25, 26)
 direction = Vector3(0, 1, 0)

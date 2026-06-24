@@ -139,7 +139,7 @@ func free_fall_alignment_torque() -> Vector3 :
 		return Vector3.ZERO
 
 func animation() -> void :
-	if !decrease_animation_speed || !decay:
+	if (!decrease_animation_speed || !decay) && control_enabled:
 		animation_player.speed_scale = propulsion_intensity / 0.6
 	else :
 		if abs(animation_player.speed_scale) < 0.01 :
@@ -166,6 +166,12 @@ func _process(delta: float) -> void:
 	clamp_velocity()
 
 func _input(event: InputEvent) -> void:
+	# Pause events
+	if event.is_action_pressed("pause_play") :
+		decay = true
+		increase = false
+		decrease = false
+		air_puff = false
 	
 	# Propell forward
 	if event.is_action_pressed("propell_forward") :
