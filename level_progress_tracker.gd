@@ -14,7 +14,7 @@ var time_outs: int = 0
 @onready var gui: Control = $Propeller/GUI
 @onready var collectibles: Node3D = $Collectibles
 @onready var level_start_timer: Timer = $LevelStartTimer
-@onready var enf_of_label_statistics: Panel = $EnfOfLabelStatistics
+@onready var count_down: Label = $Propeller/GUI/CountDown
 
 signal level_started
 signal level_ended
@@ -34,15 +34,18 @@ func level_end_process() -> void:
 	level_ended.emit()
 
 func _on_level_start_timer_timeout() -> void:
-	if time_outs >= 2 :
+	if time_outs > 3 :
 		level_start_timer.one_shot = true
 	
 	if  time_outs == 3 :
-		print(" Start! ")
+		count_down.text = "Start!"
 		time_started = Time.get_ticks_msec()
 		level_started.emit()
+	elif time_outs != 4 :
+		print("DOWN")
+		count_down.text = str(3 - time_outs)
 	else :
-		print(3 - time_outs)
+		count_down.hide()
 	
 	time_outs += 1
 	

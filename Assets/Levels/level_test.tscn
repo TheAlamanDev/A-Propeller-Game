@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cf6htav42mb1t" path="res://level_progress_tracker.gd" id="1_rjcwx"]
 [ext_resource type="PackedScene" uid="uid://cf5arkbehvrol" path="res://Assets/Propeller/propeller.tscn" id="2_hw3oe"]
+[ext_resource type="Script" uid="uid://fa8dfm3ibnav" path="res://Assets/Levels/level_start_timer.gd" id="2_j5pa1"]
 [ext_resource type="PackedScene" uid="uid://464aoyi1uda8" path="res://Assets/GUI/gui.tscn" id="3_3paga"]
 [ext_resource type="PackedScene" uid="uid://daeprrqtcnlb6" path="res://Assets/Camera/camera.tscn" id="3_cyvi1"]
 [ext_resource type="PackedScene" uid="uid://csf3268gcakh5" path="res://Assets/Collectibles/collectibles_tracker.tscn" id="5_8alv7"]
@@ -56,7 +57,7 @@ height = 1.25
 radial_segments = 8
 rings = 2
 
-[node name="LevelTest" type="Node3D" unique_id=684930210]
+[node name="LevelTest" type="Node3D" unique_id=684930210 groups=["levels"]]
 script = ExtResource("1_rjcwx")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1290353897]
@@ -69,7 +70,7 @@ directional_shadow_mode = 0
 directional_shadow_max_distance = 500.0
 
 [node name="LevelStartTimer" type="Timer" parent="." unique_id=1878170548]
-autostart = true
+script = ExtResource("2_j5pa1")
 
 [node name="Propeller" parent="." unique_id=54702926 instance=ExtResource("2_hw3oe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.214233, -59.923492, 128.24028)

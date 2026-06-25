@@ -27,6 +27,8 @@ func _ready() -> void:
 	update_gui()
 	
 
+
+
 func end_of_level_stats(stars: int, stars_total: int, time_taken: int) -> void :
 	end_of_label_statistics.end_of_level_stats(stars, stars_total, time_taken)
 	current_gui_level += 1
