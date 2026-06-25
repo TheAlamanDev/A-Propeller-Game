@@ -10,23 +10,24 @@
 [ext_resource type="StyleBox" uid="uid://xvgequvjsu2r" path="res://Assets/GUI/ButtonStyles/style_box_blue_pressed.tres" id="5_4eijc"]
 [ext_resource type="StyleBox" uid="uid://c08hggbh6jdti" path="res://Assets/GUI/ButtonStyles/style_box_red_hover.tres" id="6_uo2df"]
 [ext_resource type="StyleBox" uid="uid://co716mnx48dg" path="res://Assets/GUI/ButtonStyles/style_box_red_pressed.tres" id="8_slpwd"]
+[ext_resource type="StyleBox" uid="uid://t03vsh5hwtuo" path="res://Assets/GUI/ButtonStyles/style_box_purple.tres" id="11_xcvad"]
+[ext_resource type="StyleBox" uid="uid://dxx23krr77fm3" path="res://Assets/GUI/ButtonStyles/style_box_purple_pressed.tres" id="12_4g8eb"]
 [ext_resource type="Script" uid="uid://cr6y4tyh7l6vr" path="res://Assets/GUI/audio_control.gd" id="12_j5ay0"]
+[ext_resource type="StyleBox" uid="uid://dax1wuhbbnblk" path="res://Assets/GUI/ButtonStyles/style_box_purple_hover.tres" id="13_0hd3x"]
 [ext_resource type="Script" uid="uid://bhonilwlk0ddh" path="res://Assets/GUI/fullscreen.gd" id="13_vsrcp"]
+[ext_resource type="StyleBox" uid="uid://cs4cw7oaciy1t" path="res://Assets/GUI/SettingsStyles/background_style.tres" id="14_0hd3x"]
 [ext_resource type="Script" uid="uid://v57c881g1txm" path="res://Assets/GUI/mouse_speed.gd" id="14_sagnj"]
+[ext_resource type="StyleBox" uid="uid://dkrtnci52rsxn" path="res://Assets/GUI/LevelInfoStyles/blue_level_info.tres" id="17_y7elu"]
+[ext_resource type="StyleBox" uid="uid://demdqfptdp4kf" path="res://Assets/GUI/SettingsStyles/return_button_style.tres" id="18_y7elu"]
+[ext_resource type="StyleBox" uid="uid://bm5bwj68hgynw" path="res://Assets/GUI/SettingsStyles/return_button_pressed_style.tres" id="19_dfgcq"]
+[ext_resource type="StyleBox" uid="uid://c0dm3jxty6ryr" path="res://Assets/GUI/SettingsStyles/return_button_hover_style.tres" id="20_c8bby"]
+[ext_resource type="Script" uid="uid://du5t7o5j2tfnq" path="res://Assets/GUI/enf_of_label_statistics.gd" id="22_c8bby"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trf4y"]
 bg_color = Color(0.6955032, 0.6955031, 0.6955031, 0.101960786)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l8h1x"]
 bg_color = Color(0, 0.6, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jchpb"]
-bg_color = Color(0.2, 0.5764706, 0.76862746, 0.69803923)
-corner_radius_top_left = 100
-corner_radius_top_right = 100
-corner_radius_bottom_right = 100
-corner_radius_bottom_left = 100
-corner_detail = 2
 
 [node name="GUI" type="Control" unique_id=553267944]
 process_mode = 3
@@ -130,6 +131,9 @@ offset_bottom = -40.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("11_xcvad")
+theme_override_styles/pressed = ExtResource("12_4g8eb")
+theme_override_styles/hover = ExtResource("13_0hd3x")
 text = "Settings"
 
 [node name="Settings" type="Panel" parent="." unique_id=1448058278]
@@ -142,6 +146,7 @@ anchor_bottom = 1.0
 offset_left = -0.6400757
 offset_right = 0.64001465
 grow_horizontal = 2
+theme_override_styles/panel = ExtResource("14_0hd3x")
 
 [node name="SoundTab" type="Label" parent="Settings" unique_id=401855425]
 layout_mode = 1
@@ -149,8 +154,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -350.0
+offset_top = 40.0
 offset_right = 350.0
-offset_bottom = 45.00004
+offset_bottom = 85.00004
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 32
 text = "Sound"
@@ -282,9 +288,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -350.0
-offset_top = 300.0
+offset_top = 340.0
 offset_right = 350.0
-offset_bottom = 345.00003
+offset_bottom = 385.00003
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 32
 text = "Window"
@@ -320,9 +326,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -350.0
-offset_top = 514.0
+offset_top = 554.0
 offset_right = 350.0
-offset_bottom = 559.0
+offset_bottom = 599.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 32
 text = "Mouse"
@@ -381,9 +387,13 @@ offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("18_y7elu")
+theme_override_styles/pressed = ExtResource("19_dfgcq")
+theme_override_styles/hover = ExtResource("20_c8bby")
 text = "Return"
 
-[node name="Panel" type="Panel" parent="." unique_id=1933244891]
+[node name="EndOfLabelStatistics" type="Panel" parent="." unique_id=1933244891]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.20400001
@@ -396,9 +406,10 @@ offset_right = 0.67993164
 offset_bottom = 0.3199463
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_jchpb")
+theme_override_styles/panel = ExtResource("17_y7elu")
+script = ExtResource("22_c8bby")
 
-[node name="Label" type="Label" parent="Panel" unique_id=2002297413]
+[node name="Statistics" type="Label" parent="EndOfLabelStatistics" unique_id=2002297413]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -408,8 +419,75 @@ offset_top = 40.0
 offset_right = 167.82611
 offset_bottom = 109.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 64
 text = "Statistics"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StarsCollected" type="Label" parent="EndOfLabelStatistics" unique_id=1076807203]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 70.0
+offset_top = -105.5
+offset_right = 414.0
+offset_bottom = -38.5
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Stars Collected"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StarLabel" type="Label" parent="EndOfLabelStatistics/StarsCollected" unique_id=1030014733]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = 52.5
+offset_right = 160.0
+offset_bottom = 236.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeTaken" type="Label" parent="EndOfLabelStatistics" unique_id=2074567295]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -414.0
+offset_top = -105.5
+offset_right = -70.0
+offset_bottom = -38.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Time Taken"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="EndOfLabelStatistics/TimeTaken" unique_id=189610920]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = 52.5
+offset_right = 160.0
+offset_bottom = 236.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
 horizontal_alignment = 1
 vertical_alignment = 1
 

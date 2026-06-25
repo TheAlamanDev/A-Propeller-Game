@@ -2,8 +2,8 @@
 
 [resource]
 bg_color = Color(1, 0, 0.07058824, 0.6509804)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
 corner_detail = 2

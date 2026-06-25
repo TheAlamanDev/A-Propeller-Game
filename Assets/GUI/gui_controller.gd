@@ -9,18 +9,29 @@ var time_spent_in_menu_in_game: int = 0
 var last_menu_start_time: int
 var time_exited_menu: int
 
+var end_of_level: bool = false
+
 @onready var dark_rectangle: Panel = $DarkRectangle
 @onready var main_buttons: VBoxContainer = $MainButtons
+@onready var resume_button: Button = $MainButtons/Resume
+@onready var restart_button: Button = $MainButtons/Restart
 @onready var game_label: Label = $GameLabel
 @onready var current_gui: Label = $CurrentGUI
 @onready var settings_button: Button = $SettingsButton
 @onready var settings: Control = $Settings
+@onready var end_of_label_statistics: Panel = $EndOfLabelStatistics
 
 func _ready() -> void:
 	current_level = get_tree().current_scene.name
 	current_gui.text = current_level
 	update_gui()
 	
+
+func end_of_level_stats(stars: int, stars_total: int, time_taken: int) -> void :
+	end_of_label_statistics.end_of_level_stats(stars, stars_total, time_taken)
+	current_gui_level += 1
+	end_of_level = true
+	update_gui()
 
 func resume() -> void :
 	get_tree().paused = false
@@ -44,6 +55,9 @@ func update_gui() -> void :
 			current_gui.show()
 			settings_button.hide()
 			settings.hide()
+			if end_of_level :
+				resume_button.hide()
+				end_of_label_statistics.show()
 			current_gui.text = current_level
 		1:
 			last_menu_start_time = Time.get_ticks_msec()
@@ -54,6 +68,9 @@ func update_gui() -> void :
 			current_gui.show()
 			settings_button.show()
 			settings.hide()
+			if end_of_level :
+				resume_button.hide()
+				end_of_label_statistics.show()
 			current_gui.text = "Menu"
 		2:
 			pause()
@@ -63,6 +80,9 @@ func update_gui() -> void :
 			current_gui.show()
 			settings_button.hide()
 			settings.show()
+			if end_of_level :
+				resume_button.hide()
+				end_of_label_statistics.hide()
 			current_gui.text = "Settings"
 
 func esc_pause_toggle() -> void :
