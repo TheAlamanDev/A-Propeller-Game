@@ -13,8 +13,8 @@ func _ready() -> void:
 		camera_holder.call("set_mouse_sensitivity", mouse_sensitivity / 50.0)
 	else :
 		# I am the only person using this code so this would not really be a problem
-		get_tree().quit()
-
+		#get_tree().quit()
+		pass
 
 func _on_value_changed(value: float) -> void:
 	mouse_sensitivity = value

@@ -1,7 +1,13 @@
 extends Control
 
+var in_level: bool
+
 var current_gui_level: int = 0
 var current_level: String
+
+var time_spent_in_menu_in_game: int = 0
+var last_menu_start_time: int
+var time_exited_menu: int
 
 @onready var dark_rectangle: Panel = $DarkRectangle
 @onready var main_buttons: VBoxContainer = $MainButtons
@@ -9,8 +15,6 @@ var current_level: String
 @onready var current_gui: Label = $CurrentGUI
 @onready var settings_button: Button = $SettingsButton
 @onready var settings: Control = $Settings
-
-enum {GAME, MENU, SETTINGS}
 
 func _ready() -> void:
 	current_level = get_tree().current_scene.name
@@ -21,12 +25,18 @@ func _ready() -> void:
 func resume() -> void :
 	get_tree().paused = false
 
+func add_menu_time() -> void :
+	if last_menu_start_time != 0 :
+		time_spent_in_menu_in_game += time_exited_menu - last_menu_start_time
+
 func pause() -> void :
 	get_tree().paused = true
 	
 func update_gui() -> void :
 	match current_gui_level:
 		0:
+			time_exited_menu = Time.get_ticks_msec()
+			add_menu_time()
 			resume()
 			dark_rectangle.hide()
 			main_buttons.hide()
@@ -36,6 +46,7 @@ func update_gui() -> void :
 			settings.hide()
 			current_gui.text = current_level
 		1:
+			last_menu_start_time = Time.get_ticks_msec()
 			pause()
 			dark_rectangle.show()
 			main_buttons.show()
@@ -82,4 +93,9 @@ func _on_quit_pressed() -> void:
 
 func _on_settings_button_pressed() -> void:
 	current_gui_level += 1
+	update_gui()
+
+
+func _on_return_pressed() -> void:
+	current_gui_level -= 1
 	update_gui()

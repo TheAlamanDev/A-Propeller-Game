@@ -15,6 +15,7 @@ var increase: bool = false
 var decrease: bool = false
 
 var propulsion_intensity = 0
+@export var max_propulsion_intensity: float = 0.6
 @export var propulsion_intensity_delta: float = 0.45
 @export var decay_percentage: float = 0.99908
 
@@ -25,6 +26,7 @@ var air_puff: bool = false
 var angular_decay: bool = true
 
 var air_puff_torque_intensity = 0
+@export var max_air_puff_torque_intensity: float = 0.1
 @export var air_puff_torque_intensity_delta: float = 0.4
 @export var torque_decay_percentage: float = 0.995
 
@@ -36,7 +38,7 @@ var rotation_axis: Vector3 = Vector3.ZERO
 var current_wind_speed: float = 0
 
 # Clamp section
-@export var max_velocity: int = 10
+@export var max_velocity: float = 10
 
 
 func control_enable() -> void:
@@ -81,7 +83,7 @@ func propulsion_force(delta: float) -> Vector3 :
 	elif decay :
 		propulsion_intensity *= decay_percentage # Consider testing air resistance
 	
-	propulsion_intensity = clampf(propulsion_intensity, -0.6, 0.6)
+	propulsion_intensity = clampf(propulsion_intensity, -max_propulsion_intensity, max_propulsion_intensity)
 	force_direction = global_transform.basis.y
 	
 	return propulsion_intensity * force_direction
@@ -120,15 +122,15 @@ func air_puff_torque(delta: float) -> Vector3 :
 	
 	
 	
-	air_puff_torque_intensity = clampf(air_puff_torque_intensity, 0, 0.1)
+	air_puff_torque_intensity = clampf(air_puff_torque_intensity, 0, max_air_puff_torque_intensity)
 	#print(str(angular_velocity) + " | " + str(constant_torque) + " | " + str(constant_force) + " | " + str(linear_velocity))
 
 	return air_puff_torque_intensity * rotation_axis
 
 func free_fall_alignment_torque() -> Vector3 :
-	var realignment_factor: float = 0.25
+	var realignment_factor: float = 0.25 # For testing smaller objects I was using 0.01
 	if decay :
-		realignment_factor = 1
+		realignment_factor = 1 # For testing smaller objects I was using 0.015
 	if min(Vector3.UP.angle_to(global_transform.basis.y), Vector3.UP.angle_to(-global_transform.basis.y)) > deg_to_rad(0.5) && !air_puff:
 		if  Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(90):
 			return realignment_factor * cross_product(Vector3.UP, global_transform.basis.y).normalized()
@@ -159,7 +161,7 @@ func _process(delta: float) -> void:
 	else :
 		constant_force = Vector3.ZERO
 		constant_torque = Vector3.ZERO
-	#print(constant_torque)
+	#print(global_position)
 	
 	animation()
 	

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cw0isonbk8u7r" path="res://Assets/GUI/gui_controller.gd" id="1_slpwd"]
 [ext_resource type="StyleBox" uid="uid://xnoc3p0hrwvb" path="res://Assets/GUI/ButtonStyles/style_box_green.tres" id="1_w24dn"]
 [ext_resource type="StyleBox" uid="uid://d4aadtt7i525" path="res://Assets/GUI/ButtonStyles/style_box_green_hover.tres" id="2_0n543"]
-[ext_resource type="Script" uid="uid://j7012sb2p6sa" path="res://Assets/GUI/dark_rectangle.gd" id="2_1jvmc"]
 [ext_resource type="StyleBox" uid="uid://ces8ulyossyhb" path="res://Assets/GUI/ButtonStyles/style_box_green_pressed.tres" id="2_78ahu"]
 [ext_resource type="StyleBox" uid="uid://bq1jxrgxwh86w" path="res://Assets/GUI/ButtonStyles/style_box_blue.tres" id="2_kkx1b"]
 [ext_resource type="StyleBox" uid="uid://bkujjk1oygg5r" path="res://Assets/GUI/ButtonStyles/style_box_red.tres" id="3_0n543"]
@@ -20,6 +19,14 @@ bg_color = Color(0.6955032, 0.6955031, 0.6955031, 0.101960786)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l8h1x"]
 bg_color = Color(0, 0.6, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jchpb"]
+bg_color = Color(0.2, 0.5764706, 0.76862746, 0.69803923)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 2
 
 [node name="GUI" type="Control" unique_id=553267944]
 process_mode = 3
@@ -40,10 +47,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_trf4y")
-script = ExtResource("2_1jvmc")
 
 [node name="MainButtons" type="VBoxContainer" parent="." unique_id=531831269]
-visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -128,6 +133,7 @@ theme_override_font_sizes/font_size = 32
 text = "Settings"
 
 [node name="Settings" type="Panel" parent="." unique_id=1448058278]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.29200003
@@ -361,6 +367,52 @@ offset_right = 610.0
 offset_bottom = 70.0
 theme_override_font_sizes/font_size = 24
 
+[node name="Return" type="Button" parent="Settings" unique_id=980310432]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -190.0
+offset_right = 125.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Return"
+
+[node name="Panel" type="Panel" parent="." unique_id=1933244891]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.20400001
+anchor_top = 0.22900002
+anchor_right = 0.79600006
+anchor_bottom = 0.771
+offset_left = -0.6800232
+offset_top = -0.32002258
+offset_right = 0.67993164
+offset_bottom = 0.3199463
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jchpb")
+
+[node name="Label" type="Label" parent="Panel" unique_id=2002297413]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -167.82611
+offset_top = 40.0
+offset_right = 167.82611
+offset_bottom = 109.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "Statistics"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="pressed" from="MainButtons/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="MainButtons/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="MainButtons/Quit" to="." method="_on_quit_pressed"]
@@ -370,3 +422,4 @@ theme_override_font_sizes/font_size = 24
 [connection signal="value_changed" from="Settings/SoundTab/SFX/MainSlider" to="Settings/SoundTab/SFX" method="_on_value_changed"]
 [connection signal="toggled" from="Settings/WindowTab/Fullscreen/Button" to="Settings/WindowTab/Fullscreen" method="_on_button_toggled"]
 [connection signal="value_changed" from="Settings/MouseTab/Sensitivity/MainSlider" to="Settings/MouseTab/Sensitivity" method="_on_value_changed"]
+[connection signal="pressed" from="Settings/Return" to="." method="_on_return_pressed"]

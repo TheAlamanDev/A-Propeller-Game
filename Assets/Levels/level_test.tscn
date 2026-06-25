@@ -65,13 +65,15 @@ environment = SubResource("Environment_6jm5m")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=784589101]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 500.0
 
 [node name="LevelStartTimer" type="Timer" parent="." unique_id=1878170548]
 autostart = true
 
 [node name="Propeller" parent="." unique_id=54702926 instance=ExtResource("2_hw3oe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.214233, -59.923492, 128.24028)
-max_velocity = 15
+max_velocity = 15.0
 
 [node name="GUI" parent="Propeller" unique_id=553267944 instance=ExtResource("3_3paga")]
 
