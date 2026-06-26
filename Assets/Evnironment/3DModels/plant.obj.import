@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dtlmqpes1i88h"
+path="res://.godot/imported/plant.obj-2e2bf457d46f024998b766637af5cfcb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/plant.obj-2e2bf457d46f024998b766637af5cfcb.mesh"]
+
+source_file="res://Assets/Evnironment/3DModels/plant.obj"
+dest_files=["res://.godot/imported/plant.obj-2e2bf457d46f024998b766637af5cfcb.mesh", "res://.godot/imported/plant.obj-2e2bf457d46f024998b766637af5cfcb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

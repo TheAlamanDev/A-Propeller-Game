@@ -73,8 +73,7 @@ directional_shadow_max_distance = 500.0
 script = ExtResource("2_j5pa1")
 
 [node name="Propeller" parent="." unique_id=54702926 instance=ExtResource("2_hw3oe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.214233, -59.923492, 128.24028)
-max_velocity = 15.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.474285, -29.516716, 68.361755)
 
 [node name="GUI" parent="Propeller" unique_id=553267944 instance=ExtResource("3_3paga")]
 
@@ -82,6 +81,7 @@ max_velocity = 15.0
 object_followed = NodePath("../Propeller")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=239610048]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 use_collision = true
 collision_mask = 0
 
