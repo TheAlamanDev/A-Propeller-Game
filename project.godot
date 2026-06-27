@@ -11,13 +11,18 @@ config_version=5
 [application]
 
 config/name="A Propeller Game"
-run/main_scene="uid://bhxijoe7tnl2a"
+run/main_scene="uid://37qtsi675tgm"
 config/features=PackedStringArray("4.7", "Forward Plus")
+run/max_fps=60
 config/icon="res://icon.svg"
 
 [audio]
 
 buses/default_bus_layout="uid://crnh120lnqq5d"
+
+[autoload]
+
+Global="*uid://ct6648kd3idx1"
 
 [display]
 
@@ -32,6 +37,7 @@ window/stretch/aspect="expand"
 collectibles=""
 finish_line=""
 levels=""
+main_menu=""
 
 [input]
 

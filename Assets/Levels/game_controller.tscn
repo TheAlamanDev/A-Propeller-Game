@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://37qtsi675tgm"]
+
+[ext_resource type="Script" uid="uid://ft3n5nrygemp" path="res://game_controller.gd" id="1_opawk"]
+[ext_resource type="PackedScene" uid="uid://b8ly1bxjx0k1q" path="res://Assets/Levels/main_menu.tscn" id="2_dofu1"]
+
+[node name="GameController" type="Node" unique_id=568080689 node_paths=PackedStringArray("world_3d")]
+script = ExtResource("1_opawk")
+world_3d = NodePath("World3D")
+
+[node name="World3D" type="Node3D" parent="." unique_id=2095808120]
+
+[node name="MainMenu" parent="World3D" unique_id=878318710 instance=ExtResource("2_dofu1")]

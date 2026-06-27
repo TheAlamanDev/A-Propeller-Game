@@ -5,7 +5,9 @@ extends RigidBody3D
 
 # Animation section
 @onready var animation_player: AnimationPlayer = $PropellerShape/AnimationPlayer
+@onready var trail: CPUParticles3D = $Trail
 var decrease_animation_speed: bool = false
+@onready var audio_stream_player_3d: AudioStreamPlayer3D = $AudioStreamPlayer3D
 
 # Propulsion section
 var force_direction: Vector3 = Vector3.ZERO
@@ -40,6 +42,33 @@ var current_wind_speed: float = 0
 # Clamp section
 @export var max_velocity: float = 10
 
+func end_of_level(reparent: Node3D) :
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	constant_force = Vector3.ZERO
+	constant_torque = Vector3.ZERO
+	gravity_scale = 0
+	control_disable()
+	position = reparent.global_position
+	rotation = reparent.global_rotation
+	gravity_scale = 0
+	animation_player.speed_scale = 1
+	audio_stream_player_3d.volume_db = -10
+	audio_stream_player_3d.pitch_scale = 1
+
+func propeller_audio() -> void :
+	audio_stream_player_3d.volume_db = -50 + 150 * abs(propulsion_intensity) / 2.0
+	audio_stream_player_3d.pitch_scale = clampf(10 * abs(propulsion_intensity) / 4.0, 0.4, 1.6)
+
+func set_trail() :
+	trail.emitting = true
+	if abs(propulsion_intensity) < 0.1 :
+		trail.emitting = false
+	elif propulsion_intensity > 0 :
+		trail.direction = Vector3(0, -1, 0)
+	else :
+		trail.direction = Vector3(0, 1, 0)
+		
 
 func control_enable() -> void:
 	control_enabled = true
@@ -53,15 +82,6 @@ func positive_angle_less_than_90(angle) -> float :
 		return deg_to_rad(180) - angle
 	else :
 		return angle
-
-func get_damp_factor() -> float :
-	var angle = to_camera.angle_to(global_transform.basis.y)
-	angle = positive_angle_less_than_90(angle)
-	
-	if target_angle == 0 :
-		return 1
-	else :
-		return clampf(1 - (1 - (angle / target_angle)) ** (2 ** 4), 0, 1)
 
 func cross_product(vector_a: Vector3, vector_b: Vector3) -> Vector3 :
 	return Vector3(vector_a.y * vector_b.z - vector_a.z * vector_b.y,
@@ -127,22 +147,23 @@ func air_puff_torque(delta: float) -> Vector3 :
 
 	return air_puff_torque_intensity * rotation_axis
 
-func free_fall_alignment_torque() -> Vector3 :
+func free_fall_alignment_torque(delta: float) -> Vector3 :
+	print(delta)
 	var realignment_factor: float = 0.25 # For testing smaller objects I was using 0.01
 	if decay :
 		realignment_factor = 1 # For testing smaller objects I was using 0.015
 	if min(Vector3.UP.angle_to(global_transform.basis.y), Vector3.UP.angle_to(-global_transform.basis.y)) > deg_to_rad(0.5) && !air_puff:
 		if  Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(90):
-			return realignment_factor * cross_product(Vector3.UP, global_transform.basis.y).normalized()
+			return 150 * delta * realignment_factor * cross_product(Vector3.UP, global_transform.basis.y).normalized()
 		else :
-			return realignment_factor * cross_product(Vector3.UP, - global_transform.basis.y).normalized()
+			return 150 * delta * realignment_factor * cross_product(Vector3.UP, - global_transform.basis.y).normalized()
 	else :
 		#print("ZERO")
 		return Vector3.ZERO
 
 func animation() -> void :
 	if (!decrease_animation_speed || !decay) && control_enabled:
-		animation_player.speed_scale = propulsion_intensity / 0.6
+		animation_player.speed_scale = 1.5 * (propulsion_intensity / 0.6)
 	else :
 		if abs(animation_player.speed_scale) < 0.01 :
 			animation_player.speed_scale = 0
@@ -157,13 +178,15 @@ func clamp_velocity() :
 func _process(delta: float) -> void:
 	if control_enabled :
 		constant_force = propulsion_force(delta)
-		constant_torque = air_puff_torque(delta) + free_fall_alignment_torque()
+		constant_torque = air_puff_torque(delta) + free_fall_alignment_torque(delta)
+		animation()
+		propeller_audio()
+		set_trail()
 	else :
+		trail.emitting = false
 		constant_force = Vector3.ZERO
 		constant_torque = Vector3.ZERO
 	#print(global_position)
-	
-	animation()
 	
 	clamp_velocity()
 

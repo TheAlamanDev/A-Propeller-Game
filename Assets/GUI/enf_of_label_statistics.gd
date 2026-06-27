@@ -8,8 +8,8 @@ var formatted_time: Vector3i
 func ms_time_to_formatted(time_ms: int) -> Vector3i:
 	var ms: int = time_ms % 1000
 	var sec: int = (time_ms / 1000) % 60
-	var min: int = ((time_ms / 1000) / 60)
-	return Vector3i(min, sec, ms)
+	var mins: int = ((time_ms / 1000) / 60)
+	return Vector3i(mins, sec, ms)
 
 func end_of_level_stats(stars: int, stars_total: int, time_taken: int) -> void :
 	star_label.text = str(stars) + " / " + str(stars_total)

@@ -10,6 +10,8 @@ var air_puffed: float
 
 var time_outs: int = 0
 
+@export var path: String
+
 @onready var propeller: RigidBody3D = $Propeller
 @onready var gui: Control = $Propeller/GUI
 @onready var collectibles: Node3D = $Collectibles
@@ -27,9 +29,6 @@ func _ready() -> void:
 
 func level_end_process() -> void:
 	time_taken = Time.get_ticks_msec() - time_started - gui.time_spent_in_menu_in_game
-	print("Level Finished")
-	print("Took: " + str(time_taken) + " ms")
-	print("Collectibles: " + str(collectibles_collected) + "/" + str(total_collectibles))
 	gui.end_of_level_stats(collectibles_collected, total_collectibles, time_taken)
 	level_ended.emit()
 
@@ -42,7 +41,6 @@ func _on_level_start_timer_timeout() -> void:
 		time_started = Time.get_ticks_msec()
 		level_started.emit()
 	elif time_outs != 4 :
-		print("DOWN")
 		count_down.text = str(3 - time_outs)
 	else :
 		count_down.hide()

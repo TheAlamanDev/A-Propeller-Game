@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://p7xb8rn3bbo4"
+path="res://.godot/imported/redbook.obj-45b6feb5173e74674f6824f551e4a6a9.mesh"
+
+[deps]
+
+files=["res://.godot/imported/redbook.obj-45b6feb5173e74674f6824f551e4a6a9.mesh"]
+
+source_file="res://Assets/Evnironment/3DModels/Books/redbook.obj"
+dest_files=["res://.godot/imported/redbook.obj-45b6feb5173e74674f6824f551e4a6a9.mesh", "res://.godot/imported/redbook.obj-45b6feb5173e74674f6824f551e4a6a9.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

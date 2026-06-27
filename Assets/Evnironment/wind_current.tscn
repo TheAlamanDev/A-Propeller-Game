@@ -2,17 +2,18 @@
 
 [ext_resource type="Script" uid="uid://di14p8pvdjs5j" path="res://Assets/Evnironment/wind_current.gd" id="1_ksk6g"]
 [ext_resource type="Material" uid="uid://df318p17skccj" path="res://Assets/Materials/normal_wind_material.tres" id="2_faxrg"]
+[ext_resource type="AudioStream" uid="uid://1l2d5gw23yig" path="res://Assets/Sounds/wind.wav" id="3_3xhmb"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_l8h1x"]
 height = 10.0
 radius = 4.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ksk6g"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n76rr"]
 transparency = 1
 albedo_color = Color(0.23137255, 1, 1, 0.4745098)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_lquwl"]
-material = SubResource("StandardMaterial3D_ksk6g")
+[sub_resource type="CylinderMesh" id="CylinderMesh_ppyax"]
+material = SubResource("StandardMaterial3D_n76rr")
 top_radius = 4.0
 bottom_radius = 4.0
 height = 10.0
@@ -38,7 +39,7 @@ debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1839945011]
 visible = false
-mesh = SubResource("CylinderMesh_lquwl")
+mesh = SubResource("CylinderMesh_ppyax")
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=931694325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
@@ -63,6 +64,9 @@ initial_velocity_min = 6.0
 initial_velocity_max = 6.0
 scale_amount_min = 0.75
 scale_amount_max = 2.0
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=470765222]
+stream = ExtResource("3_3xhmb")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
