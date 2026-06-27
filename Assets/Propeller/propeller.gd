@@ -88,27 +88,30 @@ func cross_product(vector_a: Vector3, vector_b: Vector3) -> Vector3 :
 				   vector_a.z * vector_b.x - vector_a.x * vector_b.z,
 				   vector_a.x * vector_b.y - vector_a.y * vector_b.x)
 
-func propulsion_force(delta: float) -> Vector3 :
+func propulsion_force(delta: float, FPSCorrection: int) -> Vector3 :
 	if abs(propulsion_intensity) < 0.001:
 		propulsion_intensity = 0
 	
 	if increase :
 		if !air_puff :
-			angular_velocity *= torque_decay_percentage
+			for iteration in FPSCorrection :
+				angular_velocity *= torque_decay_percentage
 		propulsion_intensity += propulsion_intensity_delta * delta
 	elif decrease :
 		if !air_puff :
-			angular_velocity *= torque_decay_percentage
+			for iteration in FPSCorrection :
+				angular_velocity *= torque_decay_percentage
 		propulsion_intensity -= propulsion_intensity_delta * delta
 	elif decay :
-		propulsion_intensity *= decay_percentage # Consider testing air resistance
+		for iteration in FPSCorrection :
+			propulsion_intensity *= decay_percentage # Consider testing air resistance
 	
 	propulsion_intensity = clampf(propulsion_intensity, -max_propulsion_intensity, max_propulsion_intensity)
 	force_direction = global_transform.basis.y
 	
 	return propulsion_intensity * force_direction
 
-func air_puff_torque(delta: float) -> Vector3 :
+func air_puff_torque(delta: float, FPSCorrection: int) -> Vector3 :
 	if air_puff_torque_intensity < 0.0001:
 		air_puff_torque_intensity = 0
 		#angular_velocity = Vector3.ZERO
@@ -120,8 +123,8 @@ func air_puff_torque(delta: float) -> Vector3 :
 		
 		if min(target_angle, deg_to_rad(180) - target_angle) < deg_to_rad(20) :
 			#air_puff_torque_intensity *= torque_decay_percentage
-
-			angular_velocity *= torque_decay_percentage
+			for iteration in FPSCorrection :
+				angular_velocity *= torque_decay_percentage
 		else :
 			
 			air_puff_torque_intensity += air_puff_torque_intensity_delta * delta
@@ -132,11 +135,13 @@ func air_puff_torque(delta: float) -> Vector3 :
 			else :
 				rotation_axis = cross_product(global_transform.basis.y, to_camera).normalized()
 	else :
-		air_puff_torque_intensity *= torque_decay_percentage
+		for iteration in FPSCorrection :
+			air_puff_torque_intensity *= torque_decay_percentage
 		
 		if angular_decay :
 			#print("ANGULAR DECAY")
-			angular_velocity *= torque_decay_percentage
+			for iteration in FPSCorrection :
+				angular_velocity *= torque_decay_percentage
 		#angular_velocity -= 0.01 * angular_velocity
 		#rotation_axis = Vector3.ZERO
 	
@@ -155,7 +160,7 @@ func free_fall_alignment_torque(delta: float) -> Vector3 :
 	if min(Vector3.UP.angle_to(global_transform.basis.y), Vector3.UP.angle_to(-global_transform.basis.y)) > deg_to_rad(0.5) && !air_puff:
 		if  Vector3.UP.angle_to(global_transform.basis.y) > deg_to_rad(90):
 			return 150 * delta * realignment_factor * cross_product(Vector3.UP, global_transform.basis.y).normalized()
-		else :
+		else : # I can see this delta section causing weird physics interactions but that is totally fine
 			return 150 * delta * realignment_factor * cross_product(Vector3.UP, - global_transform.basis.y).normalized()
 	else :
 		#print("ZERO")
@@ -177,8 +182,9 @@ func clamp_velocity() :
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if control_enabled :
-		constant_force = propulsion_force(delta)
-		constant_torque = air_puff_torque(delta) + free_fall_alignment_torque(delta)
+		var FPSCorrection: int = int(round(60 * delta))
+		constant_force = propulsion_force(delta, FPSCorrection)
+		constant_torque = air_puff_torque(delta, FPSCorrection) + free_fall_alignment_torque(delta)
 		animation()
 		propeller_audio()
 		set_trail()
